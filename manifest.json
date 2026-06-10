@@ -1,0 +1,30 @@
+{
+    "manifest_version": 3,
+    "name": "Zhoobeen: Fa, Ar Text Prompt Aligner",
+    "version": "1.0.0",
+    "description": "Automatic and manual correction of Persian and Arabic texts and fonts in web pages and artificial intelligence tools",
+    "author": {
+        "email": "surezarsi@gmail.com"
+    },
+    "permissions": [
+        "contextMenus",
+        "activeTab",
+        "scripting"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://gemini.google.com/*",
+                "https://chatgpt.com/*",
+                "https://claude.ai/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_end"
+        }
+    ]
+}
